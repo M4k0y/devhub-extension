@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Dev Hub para GitHub",
+  "version": "0.1.0",
+  "description": "Analiza cada repo de GitHub y añade botones para copiar comandos de instalación y guardar el repo en tu Dev Hub.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://github.com/*", "https://api.github.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["analyze.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_title": "Dev Hub", "default_popup": "popup.html" },
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" }
+}
