@@ -24,3 +24,8 @@ Icono de la extensión → **Exportar para Dev Hub** → en la app Dev Hub: Dato
 - La API pública permite 60 consultas por hora; cada repo gasta 2 (hay caché de 30 min).
 - El análisis es heurístico: no es una auditoría de seguridad.
 - Si GitHub cambia el meta `octolytics-dimension-repository_nwo`, el botón dejaría de aparecer en repos.
+
+## Actualización 0.2.0
+- Detecta el repo por la URL (ya no depende de la etiqueta interna de GitHub).
+- Botones «Instalar como skill», «Clonar a ~/DevHub-Repos» y «Enviar a la Sede». Abren la app Dev Hub de Mac, que pide confirmación antes de ejecutar nada. Brave preguntará «¿Abrir Dev Hub?»: marca «Permitir siempre» si quieres.
+- Tras actualizar los archivos: brave://extensions → botón de recargar de «Dev Hub para GitHub».

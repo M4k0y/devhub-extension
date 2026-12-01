@@ -9,10 +9,14 @@
     set: (obj) => new Promise((res) => X.storage.local.set(obj, res))
   };
 
+  const RESERVED = new Set(['settings','login','logout','signup','join','explore','topics','trending','collections','marketplace','features','pricing','notifications','pulls','issues','sponsors','about','new','search','codespaces','apps','enterprise','security','orgs','users','organizations','events','readme','site','contact','customer-stories','resources','solutions','why-github','copilot','models','github-copilot','sessions','password_reset','account','dashboard','stars','watching']);
   function repoName() {
+    const p = location.pathname.split('/').filter(Boolean);
+    if (p.length >= 2 && !RESERVED.has(p[0].toLowerCase()) && /^[A-Za-z0-9_.-]+$/.test(p[0]) && /^[A-Za-z0-9_.-]+$/.test(p[1])) return p[0] + '/' + p[1].replace(/\.git$/, '');
     const m = document.querySelector('meta[name="octolytics-dimension-repository_nwo"]');
     return m && m.content && /^[^/]+\/[^/]+$/.test(m.content) ? m.content : null;
   }
+  function devhub(action, params) { window.open('devhub://' + action + '?' + new URLSearchParams(params).toString(), '_self'); }
 
   function h(tag, props, ...kids) {
     const e = document.createElement(tag);
@@ -138,6 +142,11 @@
         scan ? h('h5', {}, 'Qué dice y qué pide la skill') : '',
         scan ? h('div', {}, (scan.name || 'SKILL.md') + (scan.description ? ': ' + scan.description.slice(0, 160) : '')) : '',
         ...(scan ? (scan.risks.length ? scan.risks.map((r) => h('div', { class: 'flag' }, '⚠ ' + r)) : [h('div', { class: 'ok' }, '✔ Sin patrones delicados detectados (léelo igualmente)')]) : []),
+        h('h5', {}, 'Instalar en mi Mac (app Dev Hub)'),
+        h('div', { class: 'mu', style: 'font-size:11px;margin-bottom:4px' }, 'Se abre la app Dev Hub y te pide confirmar antes de ejecutar nada. Revisa el repo antes.'),
+        ...(a.kind.isSkill ? [h('button', { class: 'btn', onclick: () => devhub('install', { k: 'skills', n: full }) }, 'Instalar como skill', h('small', {}, 'npx skills add ' + full + ' -g -y'))] : []),
+        h('button', { class: 'btn', onclick: () => devhub('install', { k: 'clone', n: full }) }, 'Clonar a ~/DevHub-Repos', h('small', {}, 'git clone --depth 1 · solo descarga el código')),
+        h('button', { class: 'btn', onclick: () => devhub('like', { n: full, t: 'me gusta', d: repo.description || '' }) }, 'Enviar a la Sede para que lo analice'),
         h('h5', {}, 'Copiar comando'),
         ...cmds.map((c) => h('button', { class: 'btn', onclick: () => copy(shadow, c.cmd, c.label) }, c.label, h('small', {}, c.cmd))),
         h('button', { class: 'btn', onclick: () => copy(shadow, A.toMarkdown(full, repo, a, scan), 'resumen en Markdown') }, 'Copiar resumen (Markdown para Obsidian)'),
